@@ -1,0 +1,69 @@
+{
+  "network": "Stellar testnet",
+  "accounts": {
+    "vault": "GCLBCB5NRQSJVP7FATBUE4PKC7H5KBHLLIBCK4RX22ZT62CMRDQLRYPU",
+    "agent": "GCI4LTVF5BCJOZJ75DUBTEATASDOQJVTNDTTCIDO557DEMJE3Y74G3TT",
+    "policySigner": "GCYPS6M35R4XJBU4VCWIGOC7CEWC4XB7VQQNW3V4UBZZ4V3BT2X5VTBM",
+    "merchant": "GDGH2HS2GCBJ5BFA7LO3MKAVATRFC23TDSKQ2YMXJWN5RET3ISBVDBIG",
+    "stranger": "GCOHQAUTMJMRLISXXNRKZ3M2NWK6IXP2LISRWYAC6AQAOWTAQUPDZFXG"
+  },
+  "transactions": {
+    "friendbot_owner": "9a414d2e2d77aaf752bec0413e9f8b24ae41b81b2c875ed3db5eae926ed2bb8e",
+    "friendbot_agent": "6bf7b70a5d699a8b91137cc5af1dccec8170a2c7d3d43ec5fe407477bcb9ff6d",
+    "friendbot_policySigner": "a14a005bd789f77b7dc8e3a2f31f0916f7577da950b83fa9f60d1a3f27bb4fe2",
+    "friendbot_merchant": "2dcfab0a5b6e1f041af574429617cd52bd445306b6849920d2bb29efe3ccc22d",
+    "friendbot_stranger": "d351aada4edce76dabf188e42c71d19641d451176939e9ae0dbb9c881fd97fac",
+    "setupVault": "ccd26aaff3d275da28c3f7d5aa9c842cda3b0b371e5d70a04806448f10f6a056"
+  },
+  "decisions": [
+    {
+      "label": "approved merchant payment",
+      "destination": "GDGH2HS2GCBJ5BFA7LO3MKAVATRFC23TDSKQ2YMXJWN5RET3ISBVDBIG",
+      "amountXlm": 10,
+      "amountUsd": 1.1846523882236,
+      "approved": true,
+      "txHash": "e1ff0dbfa4b1cdfa425623617cb58dc7df85c226cbfb51fefaa3224331d504b3"
+    },
+    {
+      "label": "stranger payment",
+      "destination": "GCOHQAUTMJMRLISXXNRKZ3M2NWK6IXP2LISRWYAC6AQAOWTAQUPDZFXG",
+      "amountXlm": 5,
+      "amountUsd": 0.5923261941118,
+      "approved": false,
+      "reasons": [
+        "destination GCOHQAUTMJMRLISXXNRKZ3M2NWK6IXP2LISRWYAC6AQAOWTAQUPDZFXG is not on the merchant allowlist"
+      ],
+      "txHash": "ff898c5e826b0f6eaf48e389113ccbfd97e2ceb8bc59ed21c9c6b6941a4b6006"
+    },
+    {
+      "label": "over-budget payment",
+      "destination": "GDGH2HS2GCBJ5BFA7LO3MKAVATRFC23TDSKQ2YMXJWN5RET3ISBVDBIG",
+      "amountXlm": 100,
+      "amountUsd": 11.846523882236,
+      "approved": false,
+      "reasons": [
+        "$11.85 exceeds per-transaction cap $3",
+        "$11.85 would exceed daily budget $5 (already spent $1.18)"
+      ],
+      "txHash": "98e35a7339812bf91a1e89e44e57389fbf0cbf1e5a49a2891fa8a6a4848045ca"
+    }
+  ],
+  "policy": {
+    "dailyBudgetUsd": 5,
+    "perTxCapUsd": 3,
+    "allowlist": [
+      "GDGH2HS2GCBJ5BFA7LO3MKAVATRFC23TDSKQ2YMXJWN5RET3ISBVDBIG"
+    ],
+    "expiresAtSec": 1800085365,
+    "maxPriceAgeSec": 900,
+    "maxDeviationBps": 500
+  },
+  "price": {
+    "xlmUsd": 0.11846523882236,
+    "timestampSec": 1797493200,
+    "referenceUsd": 0.11715519181436,
+    "source": "Reflector SEP-40 testnet CCYOZJCOPG34LLQQ7N24YXBM7LL62R7ONMZ3G6WZAAYPB5OYKOMJRN63"
+  },
+  "agentAlone": "blocked: {\"transaction\":\"tx_failed\",\"operations\":[\"op_bad_auth\"]}",
+  "spentTodayUsd": 1.1846523882236
+}
